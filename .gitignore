@@ -1,0 +1,16 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Mac specific files
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+Thumbs.db
+
+# VSCode
+.vscode/

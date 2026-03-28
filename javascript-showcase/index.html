@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>JavaScript Studies Showcase</title>
+	<link rel="stylesheet" href="css/styles.css">
+	<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR NAVIGATION -->
+<nav id="sidebar">
+	<div id="sidebar-header">
+		<h1>JS Showcase</h1>
+		<p class="subtitle">JavaScript Studies &mdash; UNA Multimedia 2018</p>
+	</div>
+	<button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+	<ul id="nav-list">
+		<li class="nav-group-title">Conditionals (TP4)</li>
+		<li><a href="#" class="nav-link active" data-target="tp4ex1">1. Even/Odd Operations</a></li>
+		<li><a href="#" class="nav-link" data-target="tp4ex2">2. Calorie Counter</a></li>
+		<li><a href="#" class="nav-link" data-target="tp4ex3">3. Random Colors</a></li>
+
+		<li class="nav-group-title">Loops (TP5)</li>
+		<li><a href="#" class="nav-link" data-target="tp5ex1">4. Followers Calculator</a></li>
+		<li><a href="#" class="nav-link" data-target="tp5ex2">5. Shopping Percentages</a></li>
+		<li><a href="#" class="nav-link" data-target="tp5ex3">6. Dice Roll Game</a></li>
+
+		<li class="nav-group-title">Functions (TP6)</li>
+		<li><a href="#" class="nav-link" data-target="tp6ex1">7. Multiples of 5</a></li>
+		<li><a href="#" class="nav-link" data-target="tp6ex2">8. Subtraction</a></li>
+		<li><a href="#" class="nav-link" data-target="tp6ex3">9. Draw Triangle</a></li>
+
+		<li class="nav-group-title">Arrays (TP7)</li>
+		<li><a href="#" class="nav-link" data-target="tp7ex1">10. Find Maximum</a></li>
+		<li><a href="#" class="nav-link" data-target="tp7ex2">11. Quiz Game</a></li>
+		<li><a href="#" class="nav-link" data-target="tp7ex3">12. Array Words</a></li>
+
+		<li class="nav-group-title">Bonus</li>
+		<li><a href="#" class="nav-link" data-target="reuniones">13. Meeting Organizer</a></li>
+	</ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+	<!-- ============================================================ -->
+	<!-- TP4 EXERCISE 1: Even Validation & Operations -->
+	<!-- ============================================================ -->
+	<section id="tp4ex1" class="exercise-section active">
+		<div class="exercise-card">
+			<h2>Exercise 1 &mdash; Even/Odd Validation &amp; Operations</h2>
+			<p class="exercise-desc">Enter two numbers. If the first number is <strong>even</strong>, the second number is squared. If the first is <strong>odd</strong>, both numbers are multiplied together.</p>
+			<div class="exercise-topic">Topic: Conditionals (TP4)</div>
+
+			<div class="input-group">
+				<label for="tp4ex1-num1">First number:</label>
+				<input type="number" id="tp4ex1-num1" placeholder="Enter first number">
+			</div>
+			<div class="input-group">
+				<label for="tp4ex1-num2">Second number:</label>
+				<input type="number" id="tp4ex1-num2" placeholder="Enter second number">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp4ex1Run()">Calculate</button>
+				<button class="btn btn-reset" onclick="tp4ex1Reset()">Reset</button>
+			</div>
+
+			<div id="tp4ex1-error" class="error-msg" style="display:none;"></div>
+			<div id="tp4ex1-results" class="results-area" style="display:none;">
+				<h3>Result:</h3>
+				<p id="tp4ex1-result-value"></p>
+				<p id="tp4ex1-result-desc"></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP4 EXERCISE 2: Calorie Counter -->
+	<!-- ============================================================ -->
+	<section id="tp4ex2" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 2 &mdash; Calorie Counter</h2>
+			<p class="exercise-desc">Enter the calories for three desserts. The program determines which has the most and least calories, then reveals the corresponding food image.</p>
+			<div class="exercise-topic">Topic: Conditionals (TP4)</div>
+
+			<div class="input-group">
+				<label for="tp4ex2-cal1">Cupcake calories:</label>
+				<input type="number" id="tp4ex2-cal1" placeholder="e.g. 350" min="1">
+			</div>
+			<div class="input-group">
+				<label for="tp4ex2-cal2">Cheesecake calories:</label>
+				<input type="number" id="tp4ex2-cal2" placeholder="e.g. 450" min="1">
+			</div>
+			<div class="input-group">
+				<label for="tp4ex2-cal3">Ice cream cone calories:</label>
+				<input type="number" id="tp4ex2-cal3" placeholder="e.g. 250" min="1">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp4ex2Run()">Analyze</button>
+				<button class="btn btn-reset" onclick="tp4ex2Reset()">Reset</button>
+			</div>
+
+			<div id="tp4ex2-error" class="error-msg" style="display:none;"></div>
+			<div id="tp4ex2-results" class="results-area" style="display:none;">
+				<h3>Calories entered:</h3>
+				<p>Cupcake: <span id="tp4ex2-show1"></span> cal</p>
+				<p>Cheesecake: <span id="tp4ex2-show2"></span> cal</p>
+				<p>Ice cream: <span id="tp4ex2-show3"></span> cal</p>
+				<div class="button-row" style="margin-top:15px;">
+					<button class="btn btn-accent" id="tp4ex2-maxbtn" onclick="tp4ex2ShowMax()">Show highest calorie food</button>
+					<button class="btn btn-accent2" id="tp4ex2-minbtn" onclick="tp4ex2ShowMin()">Show lowest calorie food</button>
+				</div>
+				<div class="food-images">
+					<div id="tp4ex2-maximg-wrap" style="display:none;">
+						<p><strong>Highest calories:</strong></p>
+						<img id="tp4ex2-maximg" src="" alt="Highest calorie food">
+					</div>
+					<div id="tp4ex2-minimg-wrap" style="display:none;">
+						<p><strong>Lowest calories:</strong></p>
+						<img id="tp4ex2-minimg" src="" alt="Lowest calorie food">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP4 EXERCISE 3: Random Colors & Desaturation -->
+	<!-- ============================================================ -->
+	<section id="tp4ex3" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 3 &mdash; Random Colors &amp; Desaturation</h2>
+			<p class="exercise-desc">Enter three color names (in English). The program creates colored bars with random widths. Click the "D!" button to desaturate &mdash; bars wider than 50% turn black, narrower ones turn white.</p>
+			<div class="exercise-topic">Topic: Conditionals (TP4)</div>
+
+			<div class="input-group">
+				<label for="tp4ex3-color1">First color (e.g. green, red, lightblue):</label>
+				<input type="text" id="tp4ex3-color1" placeholder="e.g. purple">
+			</div>
+			<div class="input-group">
+				<label for="tp4ex3-color2">Second color:</label>
+				<input type="text" id="tp4ex3-color2" placeholder="e.g. magenta">
+			</div>
+			<div class="input-group">
+				<label for="tp4ex3-color3">Third color:</label>
+				<input type="text" id="tp4ex3-color3" placeholder="e.g. cyan">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp4ex3Run()">Generate</button>
+				<button class="btn btn-reset" onclick="tp4ex3Reset()">Reset</button>
+			</div>
+
+			<div id="tp4ex3-error" class="error-msg" style="display:none;"></div>
+			<div id="tp4ex3-results" class="results-area" style="display:none;">
+				<div class="color-bar-container">
+					<div class="color-bar-base">
+						<div class="color-bar" id="tp4ex3-bar1">
+							<span class="bar-label" id="tp4ex3-label1"></span>
+							<button class="btn-desat" onclick="tp4ex3Desat(1)">D!</button>
+						</div>
+					</div>
+					<div class="color-bar-base">
+						<div class="color-bar" id="tp4ex3-bar2">
+							<span class="bar-label" id="tp4ex3-label2"></span>
+							<button class="btn-desat" onclick="tp4ex3Desat(2)">D!</button>
+						</div>
+					</div>
+					<div class="color-bar-base">
+						<div class="color-bar" id="tp4ex3-bar3">
+							<span class="bar-label" id="tp4ex3-label3"></span>
+							<button class="btn-desat" onclick="tp4ex3Desat(3)">D!</button>
+						</div>
+					</div>
+				</div>
+				<p class="note"><strong>Note:</strong> The "D!" button desaturates the bar &mdash; turns it black if width &ge; 50%, white if &lt; 50%.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP5 EXERCISE 1: Instagram Followers Calculator -->
+	<!-- ============================================================ -->
+	<section id="tp5ex1" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 4 &mdash; Instagram Followers Calculator</h2>
+			<p class="exercise-desc">Add Instagram users with their follower counts. The program finds who has the most and least followers, and calculates how many followers the smallest account needs to surpass the largest.</p>
+			<div class="exercise-topic">Topic: Loops (TP5)</div>
+
+			<div class="input-row">
+				<div class="input-group" style="flex:2;">
+					<label for="tp5ex1-username">Username:</label>
+					<input type="text" id="tp5ex1-username" placeholder="Enter username">
+				</div>
+				<div class="input-group" style="flex:1;">
+					<label for="tp5ex1-followers">Followers:</label>
+					<input type="number" id="tp5ex1-followers" placeholder="e.g. 5000" min="1">
+				</div>
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp5ex1Add()">Add User</button>
+				<button class="btn btn-accent" onclick="tp5ex1Calculate()">Calculate Results</button>
+				<button class="btn btn-reset" onclick="tp5ex1Reset()">Reset</button>
+			</div>
+
+			<div id="tp5ex1-error" class="error-msg" style="display:none;"></div>
+
+			<div id="tp5ex1-list" class="user-list" style="display:none;">
+				<h3>Users added:</h3>
+				<ul id="tp5ex1-userlist"></ul>
+			</div>
+
+			<div id="tp5ex1-results" class="results-area" style="display:none;">
+				<h3>Results:</h3>
+				<p><strong>User with most followers:</strong> <span id="tp5ex1-maxuser"></span></p>
+				<p><strong>Follower count:</strong> <span id="tp5ex1-maxfollow"></span></p>
+				<p><strong>User with least followers:</strong> <span id="tp5ex1-minuser"></span></p>
+				<p><strong>Follower count:</strong> <span id="tp5ex1-minfollow"></span></p>
+				<p class="clickable-result" id="tp5ex1-difference" onclick="tp5ex1ShowDiff()">Click here to calculate the follower increase needed to surpass the top user!</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP5 EXERCISE 2: Shopping Percentages -->
+	<!-- ============================================================ -->
+	<section id="tp5ex2" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 5 &mdash; Shopping Percentages</h2>
+			<p class="exercise-desc">Enter how many customers shopped, then enter each customer's spending. The program calculates the total, average, and what percentage of customers fall into each spending range ($1-$100, $101-$500, $500+).</p>
+			<div class="exercise-topic">Topic: Loops (TP5)</div>
+
+			<div class="input-group">
+				<label for="tp5ex2-count">Total number of customers:</label>
+				<input type="number" id="tp5ex2-count" placeholder="e.g. 5" min="1">
+			</div>
+			<div class="button-row">
+				<button class="btn btn-run" id="tp5ex2-genbtn" onclick="tp5ex2Generate()">Set Customers</button>
+				<button class="btn btn-reset" onclick="tp5ex2Reset()">Reset</button>
+			</div>
+
+			<div id="tp5ex2-error" class="error-msg" style="display:none;"></div>
+
+			<div id="tp5ex2-inputs" style="display:none;">
+				<h3>Enter each customer's spending:</h3>
+				<div id="tp5ex2-fields"></div>
+				<div class="button-row">
+					<button class="btn btn-accent" onclick="tp5ex2Calculate()">Calculate Percentages</button>
+				</div>
+			</div>
+
+			<div id="tp5ex2-results" class="results-area" style="display:none;">
+				<h3>Results:</h3>
+				<p><strong>Total spent:</strong> $ <span id="tp5ex2-total"></span></p>
+				<p><strong>Average purchase:</strong> $ <span id="tp5ex2-average"></span></p>
+				<p><strong>Customers who spent $1-$100:</strong> <span id="tp5ex2-porcent1"></span>%</p>
+				<p><strong>Customers who spent $101-$500:</strong> <span id="tp5ex2-porcent2"></span>%</p>
+				<p><strong>Customers who spent $500+:</strong> <span id="tp5ex2-porcent3"></span>%</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP5 EXERCISE 3: Dice Roll Game -->
+	<!-- ============================================================ -->
+	<section id="tp5ex3" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 6 &mdash; Roll the Dice</h2>
+			<p class="exercise-desc">Pick a number from 1 to 6, then roll 5 dice. If any die matches your number, it's highlighted with a red border!</p>
+			<div class="exercise-topic">Topic: Loops (TP5)</div>
+
+			<div class="input-group">
+				<label for="tp5ex3-guess">Your guess (1-6):</label>
+				<input type="number" id="tp5ex3-guess" placeholder="1-6" min="1" max="6">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp5ex3Roll()">Roll!</button>
+				<button class="btn btn-reset" onclick="tp5ex3Reset()">Reset</button>
+			</div>
+
+			<div id="tp5ex3-error" class="error-msg" style="display:none;"></div>
+			<div id="tp5ex3-results" class="results-area" style="display:none;">
+				<div id="tp5ex3-dice" class="dice-container"></div>
+				<p class="note"><strong>Note:</strong> Matching dice are highlighted with a red border.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP6 EXERCISE 1: Multiples of 5 -->
+	<!-- ============================================================ -->
+	<section id="tp6ex1" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 7 &mdash; Multiples of 5</h2>
+			<p class="exercise-desc">Enter 3 positive integer numbers. The program checks how many are multiples of 5 and how many are not.</p>
+			<div class="exercise-topic">Topic: Functions (TP6)</div>
+
+			<div class="input-group">
+				<label for="tp6ex1-num1">First number:</label>
+				<input type="number" id="tp6ex1-num1" placeholder="Enter a positive integer" min="1">
+			</div>
+			<div class="input-group">
+				<label for="tp6ex1-num2">Second number:</label>
+				<input type="number" id="tp6ex1-num2" placeholder="Enter a positive integer" min="1">
+			</div>
+			<div class="input-group">
+				<label for="tp6ex1-num3">Third number:</label>
+				<input type="number" id="tp6ex1-num3" placeholder="Enter a positive integer" min="1">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp6ex1Run()">Check</button>
+				<button class="btn btn-reset" onclick="tp6ex1Reset()">Reset</button>
+			</div>
+
+			<div id="tp6ex1-error" class="error-msg" style="display:none;"></div>
+			<div id="tp6ex1-results" class="results-area" style="display:none;">
+				<h3>Results:</h3>
+				<p><strong>Multiples of 5:</strong> <span id="tp6ex1-yes"></span></p>
+				<p><strong>Not multiples of 5:</strong> <span id="tp6ex1-no"></span></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP6 EXERCISE 2: Subtract Smaller from Larger -->
+	<!-- ============================================================ -->
+	<section id="tp6ex2" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 8 &mdash; Subtract Smaller from Larger</h2>
+			<p class="exercise-desc">Enter two positive integers. The program subtracts the smaller from the larger. If they're equal, no calculation is performed. You can calculate again as many times as you like!</p>
+			<div class="exercise-topic">Topic: Functions (TP6)</div>
+
+			<div class="input-group">
+				<label for="tp6ex2-num1">First number:</label>
+				<input type="number" id="tp6ex2-num1" placeholder="Enter a positive integer" min="1">
+			</div>
+			<div class="input-group">
+				<label for="tp6ex2-num2">Second number:</label>
+				<input type="number" id="tp6ex2-num2" placeholder="Enter a positive integer" min="1">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp6ex2Run()">Calculate</button>
+				<button class="btn btn-reset" onclick="tp6ex2Reset()">Reset</button>
+			</div>
+
+			<div id="tp6ex2-error" class="error-msg" style="display:none;"></div>
+			<div id="tp6ex2-results" class="results-area" style="display:none;">
+				<h3>Result:</h3>
+				<p id="tp6ex2-result"></p>
+				<div id="tp6ex2-history" class="history-area">
+					<h4>Calculation history:</h4>
+					<ul id="tp6ex2-histlist"></ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP6 EXERCISE 3: Draw Triangle Pattern -->
+	<!-- ============================================================ -->
+	<section id="tp6ex3" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 9 &mdash; Draw with HTML</h2>
+			<p class="exercise-desc">Enter a character and the number of rows. The program draws a growing triangle pattern by repeating the character.</p>
+			<div class="exercise-topic">Topic: Functions (TP6)</div>
+
+			<div class="input-group">
+				<label for="tp6ex3-char">Character to repeat:</label>
+				<input type="text" id="tp6ex3-char" placeholder="e.g. * or #" maxlength="5">
+			</div>
+			<div class="input-group">
+				<label for="tp6ex3-rows">Number of rows:</label>
+				<input type="number" id="tp6ex3-rows" placeholder="e.g. 5" min="1">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="tp6ex3Run()">Draw</button>
+				<button class="btn btn-reset" onclick="tp6ex3Reset()">Reset</button>
+			</div>
+
+			<div id="tp6ex3-error" class="error-msg" style="display:none;"></div>
+			<div id="tp6ex3-results" class="results-area" style="display:none;">
+				<h3>Pattern:</h3>
+				<pre id="tp6ex3-output" class="pattern-output"></pre>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP7 EXERCISE 1: Find Maximum in Array -->
+	<!-- ============================================================ -->
+	<section id="tp7ex1" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 10 &mdash; Find the Maximum</h2>
+			<p class="exercise-desc">Enter 10 pairs of integers (they must be different). The larger of each pair is stored in an array, and the program finds the overall maximum.</p>
+			<div class="exercise-topic">Topic: Arrays (TP7)</div>
+			<img src="img/pointy.gif" alt="Cat with a party hat" class="exercise-gif">
+
+			<div class="input-row">
+				<div class="input-group" style="flex:1;">
+					<label for="tp7ex1-num1">Number A:</label>
+					<input type="number" id="tp7ex1-num1" placeholder="First number">
+				</div>
+				<div class="input-group" style="flex:1;">
+					<label for="tp7ex1-num2">Number B:</label>
+					<input type="number" id="tp7ex1-num2" placeholder="Second number">
+				</div>
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" id="tp7ex1-addbtn" onclick="tp7ex1Add()">Add Pair (<span id="tp7ex1-count">0</span>/10)</button>
+				<button class="btn btn-accent" id="tp7ex1-findbtn" onclick="tp7ex1Find()" disabled>Find Maximum</button>
+				<button class="btn btn-reset" onclick="tp7ex1Reset()">Reset</button>
+			</div>
+
+			<div id="tp7ex1-error" class="error-msg" style="display:none;"></div>
+
+			<div id="tp7ex1-list" class="user-list" style="display:none;">
+				<h3>Pairs added (larger value kept):</h3>
+				<ul id="tp7ex1-pairlist"></ul>
+			</div>
+
+			<div id="tp7ex1-results" class="results-area" style="display:none;">
+				<h3>Maximum value: <span id="tp7ex1-max"></span></h3>
+				<h4>Full array detail:</h4>
+				<div id="tp7ex1-detail"></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP7 EXERCISE 2: Quiz Game -->
+	<!-- ============================================================ -->
+	<section id="tp7ex2" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 11 &mdash; Quiz Game</h2>
+			<p class="exercise-desc">Answer 10 trivia questions! Each answer gets a random fun response. See how many you can get right!</p>
+			<div class="exercise-topic">Topic: Arrays (TP7)</div>
+			<img src="img/gift.gif" alt="Cat with a gift" class="exercise-gif">
+
+			<div id="tp7ex2-start">
+				<button class="btn btn-run btn-large" onclick="tp7ex2Start()">Start Quiz!</button>
+			</div>
+
+			<div id="tp7ex2-question" style="display:none;">
+				<div class="quiz-progress">Question <span id="tp7ex2-qnum"></span> of 10</div>
+				<div class="quiz-question" id="tp7ex2-qtext"></div>
+				<div class="input-group">
+					<label for="tp7ex2-answer">Your answer:</label>
+					<input type="number" id="tp7ex2-answer" placeholder="Enter your answer">
+				</div>
+				<div class="button-row">
+					<button class="btn btn-run" onclick="tp7ex2Answer()">Answer</button>
+				</div>
+				<div id="tp7ex2-feedback" class="quiz-feedback" style="display:none;"></div>
+			</div>
+
+			<div id="tp7ex2-results" class="results-area" style="display:none;">
+				<h3>Quiz Complete!</h3>
+				<p class="quiz-score" id="tp7ex2-score"></p>
+				<button class="btn btn-reset" onclick="tp7ex2Reset()">Play Again</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- TP7 EXERCISE 3: Array Word Manipulation -->
+	<!-- ============================================================ -->
+	<section id="tp7ex3" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 12 &mdash; Array Word Manipulation</h2>
+			<p class="exercise-desc">Build and manipulate an array of words. Add to the beginning or end, remove from either side, reverse the order, and display the list with a &ldquo;magic number&rdquo; of lines.</p>
+			<div class="exercise-topic">Topic: Arrays (TP7)</div>
+			<img src="img/magic.gif" alt="Cat wizard" class="exercise-gif">
+
+			<div class="input-group">
+				<label for="tp7ex3-word">Word to add:</label>
+				<input type="text" id="tp7ex3-word" placeholder="Enter a word">
+			</div>
+
+			<div class="button-row button-row-wrap">
+				<button class="btn btn-arr-red" onclick="tp7ex3AddStart()">Add to START</button>
+				<button class="btn btn-arr-orange" onclick="tp7ex3AddEnd()">Add to END</button>
+				<button class="btn btn-arr-yellow" onclick="tp7ex3RemoveStart()">Remove from START</button>
+				<button class="btn btn-arr-green" onclick="tp7ex3RemoveEnd()">Remove from END</button>
+				<button class="btn btn-arr-blue" onclick="tp7ex3Reverse()">REVERSE</button>
+			</div>
+
+			<div id="tp7ex3-error" class="error-msg" style="display:none;"></div>
+
+			<div id="tp7ex3-current" class="user-list">
+				<h3>Current array: <span id="tp7ex3-array">[empty]</span></h3>
+			</div>
+
+			<div class="input-row" style="margin-top:15px;">
+				<div class="input-group" style="flex:1;">
+					<label for="tp7ex3-magic">Magic number (lines to display):</label>
+					<input type="number" id="tp7ex3-magic" placeholder="e.g. 8" min="1">
+				</div>
+			</div>
+			<div class="button-row">
+				<button class="btn btn-arr-purple" onclick="tp7ex3Draw()">Draw List</button>
+				<button class="btn btn-reset" onclick="tp7ex3Reset()">Reset</button>
+			</div>
+
+			<div id="tp7ex3-results" class="results-area" style="display:none;">
+				<h3>Drawn list:</h3>
+				<div id="tp7ex3-output"></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ -->
+	<!-- MEETING ORGANIZER -->
+	<!-- ============================================================ -->
+	<section id="reuniones" class="exercise-section">
+		<div class="exercise-card">
+			<h2>Exercise 13 &mdash; Meeting Organizer</h2>
+			<p class="exercise-desc">Add names to a list, then randomly assign three people to be in charge of food, drinks, and entertainment for the meeting. Check for duplicate assignments!</p>
+			<div class="exercise-topic">Topic: Bonus &mdash; Arrays &amp; Functions</div>
+
+			<div class="input-group">
+				<label for="reuniones-name">Name to add:</label>
+				<input type="text" id="reuniones-name" placeholder="Enter a name">
+			</div>
+
+			<div class="button-row">
+				<button class="btn btn-run" onclick="reunionesAdd()">Add Name</button>
+				<button class="btn btn-accent" onclick="reunionesShowList()">Show Full List</button>
+			</div>
+
+			<div id="reuniones-error" class="error-msg" style="display:none;"></div>
+			<div id="reuniones-list-area" class="user-list" style="display:none;">
+				<h3>Names on the list:</h3>
+				<p id="reuniones-listtext"></p>
+			</div>
+
+			<div class="assignment-section">
+				<h3>Random Assignments:</h3>
+				<div class="assignment-row">
+					<button class="btn btn-accent" onclick="reunionesAssign('reuniones-comida')">Assign Food</button>
+					<input type="text" id="reuniones-comida" disabled placeholder="???">
+				</div>
+				<div class="assignment-row">
+					<button class="btn btn-accent" onclick="reunionesAssign('reuniones-bebida')">Assign Drinks</button>
+					<input type="text" id="reuniones-bebida" disabled placeholder="???">
+				</div>
+				<div class="assignment-row">
+					<button class="btn btn-accent" onclick="reunionesAssign('reuniones-entretenimiento')">Assign Entertainment</button>
+					<input type="text" id="reuniones-entretenimiento" disabled placeholder="???">
+				</div>
+			</div>
+
+			<div class="button-row" style="margin-top:15px;">
+				<button class="btn btn-run" onclick="reunionesCheckDupes()">Check for Duplicates</button>
+				<button class="btn btn-reset" onclick="reunionesReset()">Reset All</button>
+			</div>
+			<div id="reuniones-dupecheck" class="info-msg" style="display:none;"></div>
+		</div>
+	</section>
+
+</main>
+
+<footer id="main-footer">
+	<p>JavaScript exercises originally created for the subject of Inform&aacute;tica General, C&aacute;tedra Drelichman &mdash; UNA Multimedia, 2018.</p>
+</footer>
+
+<script src="js/exercises.js"></script>
+</body>
+</html>
